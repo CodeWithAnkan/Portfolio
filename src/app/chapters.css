@@ -164,7 +164,7 @@ summary svg { transition: transform .35s; }
   padding-bottom: 42px;
   background: radial-gradient(ellipse at 84% 130%, #c44022 0%, #7b2719 19%, transparent 57%);
 }
-.contact::after { mix-blend-mode: overlay; opacity: .26; }
+.contact::after { mix-blend-mode: overlay; opacity: .09; }
 .contact h2 { font-size: clamp(3.25rem, 7.65vw, 9rem); }
 .contact .pill { margin: 42px 0 10vw; background: var(--paper); color: var(--ink); }
 .contact .pill:hover { background: #ffbd9e; }

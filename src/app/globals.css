@@ -56,7 +56,11 @@ p { font-size: clamp(1rem, 1.3vw, 1.3rem); line-height: 1.58; letter-spacing: -.
 .text-link { width: fit-content; gap: 8px; min-height: 44px; font-weight: 560; }
 .text-link svg, .pill svg { transition: transform .3s; }
 .text-link:hover svg, .outline:hover svg { transform: translate(2px, -2px); }
-.icon:is(:hover,:focus-visible), .text-link:hover, nav a:hover { color: var(--red); }
+.icon:is(:hover,:focus-visible) { color: var(--red); }
+.text-link:hover, nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
 .icon:hover { transform: translateY(-3px); }
 
 /* The paper, sun, birds and ridge move independently. */
@@ -183,7 +187,7 @@ h1 { font-size: min(7.45vw, 8.4rem); line-height: 1; font-weight: 585; letter-sp
 .door::before {
   content: "";
   position: absolute;
-  inset: 98% -32% -17%;
+  inset: 98% -23% -17%;
   background: radial-gradient(ellipse at 50% 0, var(--lit), transparent 70%);
   filter: blur(9px);
 }
@@ -276,7 +280,6 @@ h1 { font-size: min(7.45vw, 8.4rem); line-height: 1; font-weight: 585; letter-sp
   .intro { margin-bottom: 22vh; }
   .intro p { max-width: 50vw; }
   .ridge { height: 42%; }
-  .flock { top: 26%; left: 53%; }
   h1 { font-size: 9vw; }
 }
 @media (max-width: 700px) {
@@ -307,7 +310,6 @@ h1 { font-size: min(7.45vw, 8.4rem); line-height: 1; font-weight: 585; letter-sp
   .socials::before { display: none; }
   .landscape { top: auto; height: max(372px, 104vw); width: max(620px,180%); left: auto; right: -13%; }
   .disc { top: 44%; }
-  .flock { left: 44%; top: 27%; }
   .scroll { font-size: .59rem; bottom: 2.7%; }
   .gallery { grid-template-columns: repeat(2, 1fr); gap: 44px 12%; margin-inline: 6%; }
   .doors h2 { font-size: 11vw; }
@@ -334,10 +336,10 @@ h1 { font-size: min(7.45vw, 8.4rem); line-height: 1; font-weight: 585; letter-sp
 @media (max-aspect-ratio: 1/1) {
   .portrait { width: 42%; }
   .disc { width: 35%; }
-  .flock { left: 45%; top: 23%; }
+  .flock { left: 43%; top: 44%; }
 }
 @media (max-width: 700px) {
   .portrait { width: 45%; left: 65%; }
-  .disc { width: 40%; left: 65%; top: 49%; }
-  .flock { left: 35%; top: 25%; }
+  .disc { width: 40%; left: 65%; top: 49%; mask-image: linear-gradient(black 72%, transparent 95%); }
+  .flock { left: 37%; top: 25%; }
 }

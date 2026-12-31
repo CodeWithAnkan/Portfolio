@@ -54,7 +54,12 @@ export default function Doors() {
           <div className="room" key={room.id}>
             <h3>{room.name}</h3>
             <p>{room.text}</p>
-            <a className="text-link" href={"#" + room.id}>{room.link} <ArrowUpRight size={18} /></a>
+            <a className="text-link" href={"#" + room.id} onClick={() => {
+              const target = document.getElementById(room.id);
+              if (target instanceof HTMLDetailsElement) target.open = true;
+            }}>
+              {room.link} <ArrowUpRight size={18} />
+            </a>
           </div>
         )}
       </div>

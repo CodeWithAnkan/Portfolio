@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Mail, Menu, Moon, Sun, X } from "lucide-react";
 import Github from "@icons-pack/react-simple-icons/icons/SiGithub";
 import { email, github, linkedin } from "./links";
@@ -61,10 +61,18 @@ export function Brand() {
 export default function Hero() {
   const [night, setNight] = useState(false);
   const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
   return (
     <section id="home" className={night ? "hero night" : "hero"}>
       <Landscape />
-      <header onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}>
+      <header onKeyDown={(e) => {
+        if (open && e.key === "Escape") {
+          setOpen(false);
+          menu.current?.focus();
+        }
+      }} onBlur={e => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}>
         <Brand />
         <div className="tools">
           <button className="theme icon" aria-label="Night view" aria-pressed={night}
@@ -74,7 +82,7 @@ export default function Hero() {
           <a className="pill outline" href="#contact" onClick={() => setOpen(false)}>
             Let’s talk <ArrowUpRight size={18} />
           </a>
-          <button className="menu icon" aria-label="Navigation menu" aria-controls="navigation"
+          <button ref={menu} className="menu icon" aria-label="Navigation menu" aria-controls="navigation"
             aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
           </button>
